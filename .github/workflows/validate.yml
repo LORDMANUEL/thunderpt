@@ -21,3 +21,13 @@ jobs:
         run: python extension/build.py
       - name: Check extension JavaScript
         run: node --check extension/popup.js
+
+  windows-bridge:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish native messaging bridge
+        run: dotnet publish bridge/native-host/ThunderPT.ChatGPT.csproj -c Release -r win-x64 --self-contained true -o bridge/dist/win-x64 /p:PublishSingleFile=true

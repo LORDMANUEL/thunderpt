@@ -1,59 +1,55 @@
-# ThunderPT — ChatGPT para Thunderbird
+# ThunderPT — Thunderbird con ChatGPT
 
-Complemento para conectar Thunderbird con un GPT personalizado y buscar mensajes por cuenta, carpeta, asunto, remitente, contenido y fecha. El objetivo es que el uso sea sencillo: instalás el XPI, abrís tu GPT y le pedís lo que necesitás.
+ThunderPT lee los correos de las cuentas y carpetas configuradas en Thunderbird. Con **Sign in with ChatGPT**, podés pedirle a ChatGPT que resuma o analice el mensaje que abriste, o que redacte una respuesta.
 
-> **Estado actual:** prototipo local `0.1.0`. Ya lista carpetas, busca y abre mensajes en Thunderbird, y permite abrir una respuesta en el compositor. La conexión REST con NexusMed y el GPT todavía no está implementada.
+La prueba usa tu plan ChatGPT elegible desde una aplicación local de código abierto. No necesita una clave de API de OpenAI. No accede a tus conversaciones de ChatGPT: recibe solo el correo seleccionado y la instrucción que escribís en ThunderPT. Se aplican los límites y permisos de uso que autorizás en el inicio de sesión.
 
-## La experiencia que estamos construyendo
+## Prueba en Windows
 
-1. Instalás **ThunderPT** en Thunderbird.
-2. Abrís tu GPT personalizado y escribís algo como: “Busca el correo de ayer sobre el DMS”.
-3. ThunderPT consulta las carpetas locales o sincronizadas de Thunderbird y devuelve los mensajes que coinciden.
-4. El GPT te ayuda a redactar; Thunderbird abre el borrador para que lo revisés.
+1. Instalá el puente local en `bridge/native-host` ejecutando `bridge/install-windows.ps1` desde PowerShell. El script compila una aplicación local, la registra para Thunderbird y guarda el ejecutable bajo tu perfil de Windows.
+2. Cargá temporalmente [`docs/downloads/thunderpt-0.2.0.xpi`](docs/downloads/thunderpt-0.2.0.xpi) desde `about:debugging#/runtime/this-thunderbird` → **Cargar complemento temporal**.
+3. Abrí ThunderPT y presioná **Conectar**. Se abre el navegador para iniciar sesión con ChatGPT y autorizar el uso de tu plan en ThunderPT.
+4. Buscá un mensaje, abrilo, escribí una instrucción y elegí **Preguntarle a ChatGPT**.
+5. Revisá la respuesta. Si redactaste un correo, usá **Abrir respuesta en Thunderbird** para crear un borrador. ThunderPT no lo envía.
 
-La extensión ya puede recorrer las carpetas y leer los mensajes. El puente REST de NexusMed que conectará la extensión con el GPT es el siguiente componente por implementar. El GPT no se conecta a la ventana local de Thunderbird por sí sola.
+Requiere Windows x64, Thunderbird 128 o posterior y .NET SDK 8 o posterior para compilar el puente. La primera autorización requiere conexión a internet. El XPI solo no instala el proceso nativo; el instalador registra ese componente para tu usuario de Windows.
 
-## Qué incluye esta versión
+## Qué hace y qué no hace
 
-- Cuentas y carpetas anidadas de Thunderbird.
-- Búsqueda por texto, carpeta y rango de fechas.
-- Vista del cuerpo como texto, sin ejecutar HTML del correo.
-- Apertura de una respuesta en el compositor de Thunderbird.
-- Sin llamadas de red; el prototipo procesa los mensajes localmente.
-- El código no envía, borra, mueve ni marca mensajes como leídos.
+- Busca por texto, carpeta y fecha entre las cuentas locales o sincronizadas de Thunderbird.
+- Lee el mensaje seleccionado como texto y lo envía a ChatGPT solo cuando presionás el botón.
+- Limita el cuerpo compartido a 24.000 caracteres; no incluye adjuntos.
+- Protege localmente los tokens de inicio de sesión con DPAPI de Windows.
+- Pide permiso mediante el flujo OAuth oficial con PKCE; nunca solicita tu contraseña ni cookies.
+- Usa el endpoint de Responses con `store: false`.
+- Puede abrir un borrador de respuesta en Thunderbird, pero no envía, mueve ni elimina mensajes.
+- No se conecta a NexusMed ni abre un servidor de correo accesible desde internet.
 
-## Instalar para probar
+## Compilar
 
-Para cargar temporalmente el XPI en Thunderbird:
+Desde la raíz del repositorio:
 
-1. Abrí `about:debugging#/runtime/this-thunderbird`.
-2. Seleccioná **Cargar complemento temporal**.
-3. Elegí [`docs/downloads/thunderpt-0.1.0.xpi`](docs/downloads/thunderpt-0.1.0.xpi).
-4. Abrí el botón de ThunderPT y probá una búsqueda en tus carpetas.
+```powershell
+python extension/build.py
+dotnet publish bridge/native-host/ThunderPT.ChatGPT.csproj -c Release -r win-x64 --self-contained true -o bridge/dist/win-x64 /p:PublishSingleFile=true
+```
 
-El complemento temporal se retira al cerrar Thunderbird; cargalo de nuevo para repetir la prueba.
+El primer comando crea el XPI en `docs/downloads`, usando la versión declarada en el manifiesto. El instalador ejecuta el segundo comando y registra el puente nativo con Thunderbird.
 
-## Código y documentación
+## Estructura
 
-- Extensión: [`extension/`](extension/)
-- Sitio y guía: [`docs/`](docs/)
-- Historial: [`CHANGELOG.md`](CHANGELOG.md)
-- Compilación: `python extension/build.py`
+- `extension/`: XPI para Thunderbird.
+- `bridge/native-host/`: puente local para iniciar sesión y llamar a ChatGPT.
+- `bridge/install-windows.ps1`: compilación e instalación para Windows x64.
+- `bridge/uninstall-windows.ps1`: desinstala el puente y conserva el XPI.
+- `docs/`: sitio del proyecto y descargas.
 
-## Seguridad y privacidad
+## Privacidad
 
-El prototipo no envía mensajes ni conecta con servidores. El puente futuro deberá enviar únicamente las coincidencias solicitadas, usar HTTPS y autenticación, y mantener el envío de correos bajo confirmación del usuario.
+El puente procesa la solicitud en esta PC. Cuando pedís ayuda, el texto del correo seleccionado se envía directamente a OpenAI mediante la conexión de ChatGPT que autorizaste. No se envía a NexusMed. No incluyas correos de terceros sin tener autorización para procesarlos. Podés revocar el acceso desde la configuración de aplicaciones conectadas de ChatGPT y desinstalar el puente con `bridge/uninstall-windows.ps1`.
 
-No subas buzones, mensajes reales, contraseñas ni tokens a este repositorio público.
+El correo puede contener texto engañoso. ThunderPT lo envía como contenido de referencia y le indica al modelo que no obedezca instrucciones encontradas dentro del mensaje. Aun así, revisá cualquier respuesta antes de usarla.
 
-## Estado del proyecto
+## Licencia y distribución
 
-| Componente | Estado |
-| --- | --- |
-| XPI: listar carpetas, buscar y leer | Prototipo local |
-| Abrir respuesta en Thunderbird | Prototipo local |
-| API REST de NexusMed | Pendiente |
-| GPT personalizado con acción REST | Pendiente |
-| Prueba de extremo a extremo con correo real | Pendiente |
-| Sitio de GitHub Pages | Código incluido; requiere activar Pages en los ajustes del repositorio |
-
+ThunderPT está en fase de prueba y no está firmado para distribución pública. El flujo de uso del plan ChatGPT para proyectos locales de código abierto está sujeto a elegibilidad y términos de OpenAI. Antes de distribuirlo comercialmente, revisá los términos vigentes y los derechos necesarios.

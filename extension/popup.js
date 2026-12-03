@@ -12,11 +12,39 @@ const metaNode = document.querySelector("#messageMeta");
 const bodyNode = document.querySelector("#messageBody");
 const replyText = document.querySelector("#replyText");
 const draftButton = document.querySelector("#draftButton");
+const chatgptStatus = document.querySelector("#chatgptStatus");
+const connectChatGPTButton = document.querySelector("#connectChatGPT");
+const askChatGPTButton = document.querySelector("#askChatGPT");
+const aiPrompt = document.querySelector("#aiPrompt");
+const aiResult = document.querySelector("#aiResult");
+const NATIVE_HOST = "com.lordmanuel.thunderpt_chatgpt";
 
 let currentListId = null;
 let selectedMessage = null;
 let resultCount = 0;
 const maxResults = 100;
+let chatgptConnected = false;
+
+async function callLocalBridge(action, payload = {}) {
+  return messenger.runtime.sendNativeMessage(NATIVE_HOST, { action, ...payload });
+}
+
+async function refreshChatGPTStatus() {
+  try {
+    const result = await callLocalBridge("status");
+    chatgptConnected = Boolean(result?.connected && result?.sharing);
+    chatgptStatus.textContent = chatgptConnected
+      ? `Conectado${result.email ? ` como ${result.email}` : ""} · usa tu plan de ChatGPT`
+      : "No conectado a ChatGPT";
+    connectChatGPTButton.textContent = chatgptConnected ? "Reconectar" : "Continuar con ChatGPT";
+    askChatGPTButton.disabled = !chatgptConnected || !selectedMessage;
+  } catch {
+    chatgptConnected = false;
+    chatgptStatus.textContent = "Instalá y abrí el puente local ThunderPT para conectar ChatGPT.";
+    connectChatGPTButton.textContent = "Continuar con ChatGPT";
+    askChatGPTButton.disabled = true;
+  }
+}
 
 function status(message) {
   statusNode.textContent = message;
@@ -162,11 +190,61 @@ async function openMessage(message) {
     bodyNode.textContent = text || "No hay texto legible. El mensaje podría contener solo adjuntos o contenido no textual.";
     replyText.value = "";
     readerNode.classList.remove("hidden");
+    aiResult.classList.add("hidden");
     status("Mensaje leído localmente en Thunderbird.");
+    askChatGPTButton.disabled = !chatgptConnected;
   } catch (error) {
     status(`No pude leer el cuerpo: ${error.message || error}`);
   }
 }
+
+connectChatGPTButton.addEventListener("click", async () => {
+  connectChatGPTButton.disabled = true;
+  chatgptStatus.textContent = "Abriendo el inicio de sesión seguro de ChatGPT...";
+  try {
+    const result = await callLocalBridge("signin");
+    if (result?.ok) await refreshChatGPTStatus();
+    else chatgptStatus.textContent = result?.message || "No se completó la conexión.";
+  } catch (error) {
+    chatgptStatus.textContent = `No pude iniciar sesión: ${error.message || error}. Instalá el puente local ThunderPT.`;
+  } finally {
+    connectChatGPTButton.disabled = false;
+  }
+});
+
+askChatGPTButton.addEventListener("click", async () => {
+  if (!selectedMessage || !chatgptConnected) return;
+  const prompt = aiPrompt.value.trim();
+  if (!prompt) {
+    aiPrompt.focus();
+    chatgptStatus.textContent = "Escribí qué querés hacer con este correo.";
+    return;
+  }
+  askChatGPTButton.disabled = true;
+  aiResult.classList.remove("hidden");
+  aiResult.textContent = "ChatGPT está revisando el correo seleccionado...";
+  try {
+    const body = bodyNode.textContent.slice(0, 24000);
+    const result = await callLocalBridge("respond", {
+      prompt,
+      email: {
+        subject: selectedMessage.subject || "(Sin asunto)",
+        from: selectedMessage.author || "Remitente desconocido",
+        date: selectedMessage.date ? new Date(selectedMessage.date).toISOString() : "",
+        body
+      }
+    });
+    if (!result?.ok || typeof result.text !== "string") throw new Error(result?.message || "La respuesta no llegó completa.");
+    aiResult.textContent = result.text;
+    replyText.value = result.text;
+    chatgptStatus.textContent = "Listo. Revisá la respuesta antes de abrir o enviar el borrador.";
+  } catch (error) {
+    aiResult.textContent = `No pude completar la solicitud: ${error.message || error}`;
+    await refreshChatGPTStatus();
+  } finally {
+    askChatGPTButton.disabled = !chatgptConnected || !selectedMessage;
+  }
+});
 
 searchButton.addEventListener("click", runSearch);
 queryInput.addEventListener("keydown", event => {
@@ -191,3 +269,4 @@ draftButton.addEventListener("click", async () => {
 });
 
 loadFolders().catch(error => status(`No pude cargar las carpetas: ${error.message || error}`));
+refreshChatGPTStatus();

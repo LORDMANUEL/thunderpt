@@ -1,5 +1,8 @@
 __pycache__/
 *.pyc
+bridge/native-host/bin/
+bridge/native-host/obj/
+bridge/dist/
 .DS_Store
 Thumbs.db
 *.log

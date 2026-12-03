@@ -7,7 +7,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXTENSION = ROOT / "extension"
-OUTPUT = ROOT / "docs" / "downloads" / "thunderpt-0.1.0.xpi"
 PACKAGE_FILES = ("manifest.json", "popup.html", "popup.css", "popup.js")
 
 
@@ -20,18 +19,19 @@ def main() -> None:
         if not (EXTENSION / name).is_file():
             raise SystemExit(f"Missing extension file: {name}")
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(OUTPUT, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+    output = ROOT / "docs" / "downloads" / f"thunderpt-{manifest['version']}.xpi"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name in PACKAGE_FILES:
             archive.write(EXTENSION / name, arcname=name)
 
-    with zipfile.ZipFile(OUTPUT, "r") as archive:
+    with zipfile.ZipFile(output, "r") as archive:
         names = set(archive.namelist())
         if "manifest.json" not in names:
             raise SystemExit("XPI does not contain manifest.json at its root")
         json.loads(archive.read("manifest.json"))
 
-    print(f"Built {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size} bytes)")
+    print(f"Built {output.relative_to(ROOT)} ({output.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":

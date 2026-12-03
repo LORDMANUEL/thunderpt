@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ThunderPT — ChatGPT para Thunderbird",
   "description": "Busca correos en las carpetas de Thunderbird y prepara respuestas.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "LORDMANUEL",
   "browser_specific_settings": {
     "gecko": {
@@ -13,7 +13,8 @@
   "permissions": [
     "accountsRead",
     "messagesRead",
-    "compose"
+    "compose",
+    "nativeMessaging"
   ],
   "action": {
     "default_title": "Buscar correos",

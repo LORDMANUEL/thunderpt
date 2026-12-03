@@ -16,6 +16,20 @@
       </div>
     </header>
 
+    <section class="ai-panel" aria-label="Conexi\u00f3n con ChatGPT">
+      <div class="ai-head">
+        <div>
+          <h2>ChatGPT</h2>
+          <p id="chatgptStatus" class="subtle">Comprobando el puente local...</p>
+        </div>
+        <button id="connectChatGPT" class="secondary">Continuar con ChatGPT</button>
+      </div>
+      <label for="aiPrompt">\u00bfQu\u00e9 quer\u00e9s hacer con el correo abierto?</label>
+      <textarea id="aiPrompt" rows="2" placeholder="Resumilo, busc\u00e1 los puntos importantes o redact\u00e1 una respuesta..."></textarea>
+      <button id="askChatGPT" class="primary" disabled>Preguntarle a ChatGPT</button>
+      <pre id="aiResult" class="ai-result hidden" aria-live="polite"></pre>
+    </section>
+
     <section class="search-panel" aria-label="Buscar mensajes">
       <label for="scope">Cuenta o carpeta</label>
       <select id="scope">
