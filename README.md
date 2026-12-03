@@ -1,5 +1,7 @@
 # ThunderPT — Thunderbird con ChatGPT
 
+[⬇️ Descargar ThunderPT 0.2.0 para Thunderbird (.xpi)](https://raw.githubusercontent.com/LORDMANUEL/thunderpt/main/docs/downloads/thunderpt-0.2.0.xpi)
+
 ThunderPT lee los correos de las cuentas y carpetas configuradas en Thunderbird. Con **Sign in with ChatGPT**, podés pedirle a ChatGPT que resuma o analice el mensaje que abriste, o que redacte una respuesta.
 
 La prueba usa tu plan ChatGPT elegible desde una aplicación local de código abierto. No necesita una clave de API de OpenAI. No accede a tus conversaciones de ChatGPT: recibe solo el correo seleccionado y la instrucción que escribís en ThunderPT. Se aplican los límites y permisos de uso que autorizás en el inicio de sesión.
