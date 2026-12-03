@@ -1,0 +1,13 @@
+THUNDERPT 0.3.0 — INSTALACIÓN DE PRUEBA
+
+1. El instalador configura el puente local de ChatGPT para tu usuario de Windows.
+2. Abrí Thunderbird y entrá a about:debugging#/runtime/this-thunderbird.
+3. Pulsá “Cargar complemento temporal” y elegí ThunderPT-0.3.0.xpi en esta carpeta.
+4. Abrí ThunderPT y elegí “Continuar con ChatGPT”.
+5. Buscá y abrí un correo; escribí la tarea y pedile ayuda a ChatGPT.
+
+El XPI de esta prueba todavía no está firmado para instalación permanente. Al cargarlo como complemento temporal, Thunderbird lo retirará cuando se cierre. La instalación permanente requiere distribuir una versión firmada.
+
+ThunderPT solo envía el mensaje seleccionado a OpenAI cuando presionás el botón para pedir ayuda. No incluye adjuntos ni envía respuestas automáticamente.
+
+Para quitar el puente y ThunderPT, ejecutá Uninstall.exe desde esta carpeta o usá Aplicaciones instaladas de Windows.

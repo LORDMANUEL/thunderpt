@@ -69,3 +69,94 @@ textarea { resize: vertical; }
 .hidden { display: none !important; }
 footer { display: flex; align-items: center; gap: 7px; margin-top: 13px; color: var(--muted); font-size: 10px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+/* ThunderPT brand: deep navy, confident teal, and warm gold. */
+:root {
+  color-scheme: dark;
+  --bg: #081725;
+  --panel: rgba(15, 35, 53, .94);
+  --text: #edf5f7;
+  --muted: #91a9b8;
+  --border: rgba(111, 159, 177, .24);
+  --blue: #32c8aa;
+  --blue-dark: #4fdfc0;
+  --green: #39d4ad;
+  --hover: #163449;
+}
+body {
+  background:
+    radial-gradient(ellipse at 93% -8%, rgba(34, 135, 139, .22), transparent 42%),
+    radial-gradient(ellipse at 0 50%, rgba(26, 69, 102, .18), transparent 46%),
+    var(--bg);
+  font-family: "Segoe UI Variable", "Aptos", sans-serif;
+}
+main { padding: 17px; }
+header { gap: 12px; margin-bottom: 17px; }
+.brand-mark {
+  display: block;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border-radius: 14px;
+  filter: drop-shadow(0 5px 14px rgba(22, 193, 160, .19));
+}
+h1 { letter-spacing: .015em; }
+.subtitle { color: #a7bfca; letter-spacing: .025em; }
+.ai-panel, .search-panel, .reader {
+  border-color: var(--border);
+  background: linear-gradient(145deg, rgba(18, 43, 64, .97), rgba(11, 29, 44, .96));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+.ai-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 15px;
+  border-color: rgba(53, 199, 171, .32);
+}
+.ai-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #e9bd68, #30caaa 55%, transparent);
+}
+.ai-head h2 { font-size: 15px; letter-spacing: .02em; }
+.ai-spark { color: #e9bd68; margin-right: 3px; }
+.subtle { line-height: 1.4; }
+label { color: #b7cad4; }
+input, select, textarea {
+  color: var(--text);
+  border-color: rgba(125, 165, 181, .25);
+  background: rgba(5, 19, 31, .72);
+}
+input::placeholder, textarea::placeholder { color: #6f8798; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid rgba(49, 205, 173, .28);
+  border-color: #39c9aa;
+}
+button { transition: transform .14s ease, background-color .14s ease, border-color .14s ease; }
+button:not(:disabled):hover { transform: translateY(-1px); }
+.primary {
+  color: #06241f;
+  background: linear-gradient(115deg, #50ddbd, #27bd9c);
+  box-shadow: 0 5px 16px rgba(31, 179, 146, .17);
+}
+.primary:hover { background: linear-gradient(115deg, #6be8cc, #3ccdad); }
+.secondary {
+  color: #e9bd68;
+  border-color: rgba(233, 189, 104, .34);
+  background: rgba(233, 189, 104, .055);
+}
+.secondary:hover { background: rgba(233, 189, 104, .12); }
+.status { color: #a1b5c1; }
+.result-card { border-color: rgba(111, 159, 177, .22); }
+.result-card:hover { border-color: rgba(49, 205, 173, .45); }
+.result-card strong { color: #eff7fa; }
+.message-body, .ai-result {
+  border-color: rgba(111, 159, 177, .22);
+  background: rgba(5, 18, 29, .78);
+  color: #dae7ec;
+}
+.message-meta { color: #a2b7c3; }
+footer { color: #91a9b8; }
+.dot { box-shadow: 0 0 9px rgba(57, 212, 173, .48); }

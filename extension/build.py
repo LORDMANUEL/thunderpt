@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXTENSION = ROOT / "extension"
-PACKAGE_FILES = ("manifest.json", "popup.html", "popup.css", "popup.js")
+PACKAGE_FILES = ("manifest.json", "popup.html", "popup.css", "popup.js", "icons/brand.svg")
 
 
 def main() -> None:

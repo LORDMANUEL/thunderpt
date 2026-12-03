@@ -40,7 +40,7 @@ async function refreshChatGPTStatus() {
     askChatGPTButton.disabled = !chatgptConnected || !selectedMessage;
   } catch {
     chatgptConnected = false;
-    chatgptStatus.textContent = "Instalá y abrí el puente local ThunderPT para conectar ChatGPT.";
+    chatgptStatus.textContent = "Instalá el paquete ThunderPT para conectar el puente local.";
     connectChatGPTButton.textContent = "Continuar con ChatGPT";
     askChatGPTButton.disabled = true;
   }

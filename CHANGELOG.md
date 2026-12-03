@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.3.0 - marca ThunderPT y empaquetado unificado
+
+- Aplica identidad visual azul noche, turquesa y dorado en el complemento.
+- Añade logotipo vectorial de ThunderPT.
+- Prepara el instalador Windows que incluye XPI y puente local en un solo paquete.
+- El instalador registra el puente y deja el XPI listo para cargar en Thunderbird.
+
 ## 0.2.0 - prueba de ChatGPT local
 
 - Añade botón para iniciar sesión con ChatGPT desde ThunderPT.

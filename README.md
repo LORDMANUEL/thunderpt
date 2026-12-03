@@ -1,6 +1,6 @@
 # ThunderPT — Thunderbird con ChatGPT
 
-[⬇️ Descargar ThunderPT 0.2.0 para Thunderbird (.xpi)](https://raw.githubusercontent.com/LORDMANUEL/thunderpt/main/docs/downloads/thunderpt-0.2.0.xpi)
+[Descargar ThunderPT 0.3.0 (.xpi)](https://raw.githubusercontent.com/LORDMANUEL/thunderpt/main/docs/downloads/thunderpt-0.3.0.xpi)
 
 ThunderPT lee los correos de las cuentas y carpetas configuradas en Thunderbird. Con **Sign in with ChatGPT**, podés pedirle a ChatGPT que resuma o analice el mensaje que abriste, o que redacte una respuesta.
 
@@ -8,13 +8,13 @@ La prueba usa tu plan ChatGPT elegible desde una aplicación local de código ab
 
 ## Prueba en Windows
 
-1. Instalá el puente local en `bridge/native-host` ejecutando `bridge/install-windows.ps1` desde PowerShell. El script compila una aplicación local, la registra para Thunderbird y guarda el ejecutable bajo tu perfil de Windows.
-2. Cargá temporalmente [`docs/downloads/thunderpt-0.2.0.xpi`](docs/downloads/thunderpt-0.2.0.xpi) desde `about:debugging#/runtime/this-thunderbird` → **Cargar complemento temporal**.
+1. Ejecutá `dist/ThunderPT-Setup-Windows-x64.exe`. El instalador configura el puente local y deja el XPI en la carpeta de ThunderPT.
+2. En Thunderbird, abrí `about:debugging#/runtime/this-thunderbird`, elegí **Cargar complemento temporal** y seleccioná `ThunderPT-0.3.0.xpi` desde `%LOCALAPPDATA%\Programs\ThunderPT`.
 3. Abrí ThunderPT y presioná **Conectar**. Se abre el navegador para iniciar sesión con ChatGPT y autorizar el uso de tu plan en ThunderPT.
 4. Buscá un mensaje, abrilo, escribí una instrucción y elegí **Preguntarle a ChatGPT**.
 5. Revisá la respuesta. Si redactaste un correo, usá **Abrir respuesta en Thunderbird** para crear un borrador. ThunderPT no lo envía.
 
-Requiere Windows x64, Thunderbird 128 o posterior y .NET SDK 8 o posterior para compilar el puente. La primera autorización requiere conexión a internet. El XPI solo no instala el proceso nativo; el instalador registra ese componente para tu usuario de Windows.
+Requiere Windows x64 y Thunderbird 128 o posterior. La primera autorización requiere conexión a internet. El XPI no puede instalar ejecutables ni registrar servicios de Windows: por eso el instalador prepara el puente y coloca el XPI. El XPI de prueba no está firmado; al cargarlo temporalmente, Thunderbird lo quita al cerrarse. El uso permanente requiere una versión firmada por Mozilla.
 
 ## Qué hace y qué no hace
 
@@ -34,9 +34,10 @@ Desde la raíz del repositorio:
 ```powershell
 python extension/build.py
 dotnet publish bridge/native-host/ThunderPT.ChatGPT.csproj -c Release -r win-x64 --self-contained true -o bridge/dist/win-x64 /p:PublishSingleFile=true
+powershell -ExecutionPolicy Bypass -File packaging/build-setup.ps1
 ```
 
-El primer comando crea el XPI en `docs/downloads`, usando la versión declarada en el manifiesto. El instalador ejecuta el segundo comando y registra el puente nativo con Thunderbird.
+El primer comando crea el XPI en `docs/downloads`; el segundo publica el puente y el tercero empaqueta ambos en un instalador.
 
 ## Estructura
 
@@ -44,6 +45,7 @@ El primer comando crea el XPI en `docs/downloads`, usando la versión declarada 
 - `bridge/native-host/`: puente local para iniciar sesión y llamar a ChatGPT.
 - `bridge/install-windows.ps1`: compilación e instalación para Windows x64.
 - `bridge/uninstall-windows.ps1`: desinstala el puente y conserva el XPI.
+- `packaging/`: instalador unificado y guía de instalación.
 - `docs/`: sitio del proyecto y descargas.
 
 ## Privacidad
