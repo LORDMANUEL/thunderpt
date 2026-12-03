@@ -2,10 +2,14 @@ $ErrorActionPreference = 'Stop'
 $project = Join-Path $PSScriptRoot 'native-host\ThunderPT.ChatGPT.csproj'
 $installDir = Join-Path $env:LOCALAPPDATA 'Programs\ThunderPT\NativeHost'
 New-Item -ItemType Directory -Force -Path $installDir | Out-Null
-dotnet publish $project -c Release -r win-x64 --self-contained true -o $installDir /p:PublishSingleFile=true
-if ($LASTEXITCODE -ne 0) { throw 'No se pudo compilar el puente nativo de ThunderPT.' }
-
 $hostExe = Join-Path $installDir 'ThunderPT.ChatGPT.exe'
+$prebuiltExe = Join-Path $PSScriptRoot 'dist\win-x64\ThunderPT.ChatGPT.exe'
+if (Test-Path -LiteralPath $prebuiltExe) {
+  Copy-Item -LiteralPath $prebuiltExe -Destination $hostExe -Force
+} else {
+  dotnet publish $project -c Release -r win-x64 --self-contained true -o $installDir /p:PublishSingleFile=true
+  if ($LASTEXITCODE -ne 0) { throw 'No se pudo compilar el puente nativo de ThunderPT.' }
+}
 $manifestPath = Join-Path $installDir 'com.lordmanuel.thunderpt_chatgpt.json'
 $manifest = @{
   name = 'com.lordmanuel.thunderpt_chatgpt'
