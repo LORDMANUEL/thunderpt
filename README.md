@@ -1,50 +1,50 @@
-# ThunderPT - ChatGPT para Thunderbird
+# ThunderPT — ChatGPT para Thunderbird
 
-Complemento para conectar Thunderbird con un GPT personalizado y buscar mensajes por cuenta, carpeta, asunto, remitente, contenido y fecha. El objetivo es que el uso sea sencillo: instal�s el XPI, abr�s tu GPT y le ped�s lo que necesit�s.
+Complemento para conectar Thunderbird con un GPT personalizado y buscar mensajes por cuenta, carpeta, asunto, remitente, contenido y fecha. El objetivo es que el uso sea sencillo: instalás el XPI, abrís tu GPT y le pedís lo que necesitás.
 
-> **Estado actual:** prototipo local `0.1.0`. Ya lista carpetas, busca y abre mensajes en Thunderbird, y permite abrir una respuesta en el compositor. La conexi�n REST con NexusMed y el GPT todav�a no est� implementada.
+> **Estado actual:** prototipo local `0.1.0`. Ya lista carpetas, busca y abre mensajes en Thunderbird, y permite abrir una respuesta en el compositor. La conexión REST con NexusMed y el GPT todavía no está implementada.
 
 ## La experiencia que estamos construyendo
 
-1. Instal�s **ThunderPT** en Thunderbird.
-2. Abr�s tu GPT personalizado y escrib�s algo como: "Busca el correo de ayer sobre el DMS".
+1. Instalás **ThunderPT** en Thunderbird.
+2. Abrís tu GPT personalizado y escribís algo como: “Busca el correo de ayer sobre el DMS”.
 3. ThunderPT consulta las carpetas locales o sincronizadas de Thunderbird y devuelve los mensajes que coinciden.
-4. El GPT te ayuda a redactar; Thunderbird abre el borrador para que lo revis�s.
+4. El GPT te ayuda a redactar; Thunderbird abre el borrador para que lo revisés.
 
-La extensi�n ya puede recorrer las carpetas y leer los mensajes. El puente REST de NexusMed que conectar� la extensi�n con el GPT es el siguiente componente por implementar. El GPT no se conecta a la ventana local de Thunderbird por s� sola.
+La extensión ya puede recorrer las carpetas y leer los mensajes. El puente REST de NexusMed que conectará la extensión con el GPT es el siguiente componente por implementar. El GPT no se conecta a la ventana local de Thunderbird por sí sola.
 
-## Qu� incluye esta versi�n
+## Qué incluye esta versión
 
 - Cuentas y carpetas anidadas de Thunderbird.
-- B�squeda por texto, carpeta y rango de fechas.
+- Búsqueda por texto, carpeta y rango de fechas.
 - Vista del cuerpo como texto, sin ejecutar HTML del correo.
 - Apertura de una respuesta en el compositor de Thunderbird.
 - Sin llamadas de red; el prototipo procesa los mensajes localmente.
-- El c�digo no env�a, borra, mueve ni marca mensajes como le�dos.
+- El código no envía, borra, mueve ni marca mensajes como leídos.
 
 ## Instalar para probar
 
 Para cargar temporalmente el XPI en Thunderbird:
 
-1. Abr� `about:debugging#/runtime/this-thunderbird`.
-2. Seleccion� **Cargar complemento temporal**.
-3. Eleg� [`docs/downloads/thunderpt-0.1.0.xpi`](docs/downloads/thunderpt-0.1.0.xpi).
-4. Abr� el bot�n de ThunderPT y prob� una b�squeda en tus carpetas.
+1. Abrí `about:debugging#/runtime/this-thunderbird`.
+2. Seleccioná **Cargar complemento temporal**.
+3. Elegí [`docs/downloads/thunderpt-0.1.0.xpi`](docs/downloads/thunderpt-0.1.0.xpi).
+4. Abrí el botón de ThunderPT y probá una búsqueda en tus carpetas.
 
 El complemento temporal se retira al cerrar Thunderbird; cargalo de nuevo para repetir la prueba.
 
-## C�digo y documentaci�n
+## Código y documentación
 
-- Extensi�n: [`extension/`](extension/)
-- Sitio y gu�a: [`docs/`](docs/)
+- Extensión: [`extension/`](extension/)
+- Sitio y guía: [`docs/`](docs/)
 - Historial: [`CHANGELOG.md`](CHANGELOG.md)
-- Compilaci�n: `python extension/build.py`
+- Compilación: `python extension/build.py`
 
 ## Seguridad y privacidad
 
-El prototipo no env�a mensajes ni conecta con servidores. El puente futuro deber� enviar �nicamente las coincidencias solicitadas, usar HTTPS y autenticaci�n, y mantener el env�o de correos bajo confirmaci�n del usuario.
+El prototipo no envía mensajes ni conecta con servidores. El puente futuro deberá enviar únicamente las coincidencias solicitadas, usar HTTPS y autenticación, y mantener el envío de correos bajo confirmación del usuario.
 
-No subas buzones, mensajes reales, contrase�as ni tokens a este repositorio p�blico.
+No subas buzones, mensajes reales, contraseñas ni tokens a este repositorio público.
 
 ## Estado del proyecto
 
@@ -53,8 +53,7 @@ No subas buzones, mensajes reales, contrase�as ni tokens a este repositorio p�
 | XPI: listar carpetas, buscar y leer | Prototipo local |
 | Abrir respuesta en Thunderbird | Prototipo local |
 | API REST de NexusMed | Pendiente |
-| GPT personalizado con acci�n REST | Pendiente |
+| GPT personalizado con acción REST | Pendiente |
 | Prueba de extremo a extremo con correo real | Pendiente |
-| Sitio de GitHub Pages | C�digo incluido; requiere activar Pages en los ajustes del repositorio |
-
+| Sitio de GitHub Pages | Código incluido; requiere activar Pages en los ajustes del repositorio |
 

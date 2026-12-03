@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThunderPT</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand-mark" aria-hidden="true">T</div>
+      <div>
+        <h1>ThunderPT</h1>
+        <p class="subtitle">Busca y revisa correos</p>
+      </div>
+    </header>
+
+    <section class="search-panel" aria-label="Buscar mensajes">
+      <label for="scope">Cuenta o carpeta</label>
+      <select id="scope">
+        <option value="all">Todas las cuentas y carpetas</option>
+      </select>
+
+      <label for="query">Texto, asunto o remitente</label>
+      <input id="query" type="search" placeholder="Ej.: factura, DMS, nombre@empresa.com">
+
+      <div class="date-grid">
+        <div>
+          <label for="fromDate">Desde</label>
+          <input id="fromDate" type="date">
+        </div>
+        <div>
+          <label for="toDate">Hasta</label>
+          <input id="toDate" type="date">
+        </div>
+      </div>
+
+      <button id="searchButton" class="primary">Buscar correos</button>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">Cargando carpetas…</p>
+    <section id="results" class="results" aria-label="Resultados"></section>
+    <button id="moreButton" class="secondary hidden">Cargar más resultados</button>
+
+    <section id="reader" class="reader hidden" aria-label="Mensaje seleccionado">
+      <div class="reader-head">
+        <h2 id="messageSubject"></h2>
+        <button id="closeReader" class="icon-button" aria-label="Cerrar mensaje">×</button>
+      </div>
+      <p id="messageMeta" class="message-meta"></p>
+      <pre id="messageBody" class="message-body"></pre>
+      <label for="replyText">Borrador de respuesta</label>
+      <textarea id="replyText" rows="5" placeholder="Escribí una respuesta o pegá aquí un texto redactado con ChatGPT."></textarea>
+      <button id="draftButton" class="primary">Abrir respuesta en Thunderbird</button>
+    </section>
+
+    <footer>
+      <span class="dot"></span>
+      <span>Prueba local · no envía correos</span>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
